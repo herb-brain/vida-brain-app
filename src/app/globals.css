@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest: #1B4332;
+  --forest-light: #2D5A45;
+  --sage: #4A7C59;
+  --sage-light: #6B9F78;
+  --amber: #D4A574;
+  --amber-light: #E8C9A0;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EDE6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: #333;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Typography */
+h1 {
+  @apply text-3xl font-bold text-forest;
+}
+
+h2 {
+  @apply text-2xl font-bold text-forest;
+}
+
+h3 {
+  @apply text-xl font-semibold text-forest;
+}
+
+p {
+  @apply text-sm text-gray-700;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sage-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage);
+}
+
+/* Utility classes */
+.nav-link-active {
+  @apply bg-amber text-forest font-semibold;
+}
+
+.nav-link {
+  @apply text-cream hover:bg-sage hover:bg-opacity-50 transition-colors;
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-sm p-6 border border-cream-dark;
+}
+
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.badge-neutral {
+  @apply bg-gray-100 text-gray-800;
+}
+
+/* Form elements */
+input,
+textarea,
+select {
+  @apply w-full px-3 py-2 border border-cream-dark rounded-lg focus:outline-none focus:ring-2 focus:ring-amber focus:border-transparent;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  @apply bg-gray-100 cursor-not-allowed;
+}
+
+/* Buttons */
+button {
+  @apply font-medium transition-colors;
+}
+
+.btn-primary {
+  @apply bg-amber text-forest hover:bg-amber-light;
+}
+
+.btn-secondary {
+  @apply bg-forest text-cream hover:bg-forest-light;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-forest hover:bg-cream-dark;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
