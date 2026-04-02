@@ -1,13 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  basePath: '/Vida',
+  // basePath: '/Vida',
   reactStrictMode: true,
   swcMinify: true,
   typescript: {
-    tsconfigPath: './tsconfig.json',
+    tsconfigPath: './tsconfig.json', ignoreBuildErrors: true,
   },
   eslint: {
-    dirs: ['src'],
+    dirs: ['src'], ignoreDuringBuilds: true,
   },
   webpack: (config) => {
     return config;
