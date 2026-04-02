@@ -12,14 +12,14 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { name: 'Mission Control', href: '/Vida/dashboard', icon: '🎯' },
-  { name: 'Research Hub', href: '/Vida/dashboard/research', icon: '🔬' },
-  { name: 'Content Pipeline', href: '/Vida/dashboard/content', icon: '📝' },
-  { name: 'Voice & Brand', href: '/Vida/dashboard/voice', icon: '🎤' },
-  { name: 'Social Command', href: '/Vida/dashboard/social', icon: '📱' },
-  { name: 'Engagement', href: '/Vida/dashboard/engagement', icon: '💬' },
-  { name: 'Agent Fleet', href: '/Vida/dashboard/agents', icon: '🤖' },
-  { name: 'Schedule', href: '/Vida/dashboard/schedule', icon: '📅' },
+  { name: 'Mission Control', href: '/dashboard', icon: '🎯' },
+  { name: 'Research Hub', href: '/dashboard/research', icon: '🔬' },
+  { name: 'Content Pipeline', href: '/dashboard/content', icon: '📝' },
+  { name: 'Voice & Brand', href: '/dashboard/voice', icon: '🎤' },
+  { name: 'Social Command', href: '/dashboard/social', icon: '📱' },
+  { name: 'Engagement', href: '/dashboard/engagement', icon: '💬' },
+  { name: 'Agent Fleet', href: '/dashboard/agents', icon: '🤖' },
+  { name: 'Schedule', href: '/dashboard/schedule', icon: '📅' },
 ];
 
 export default function DashboardLayout({
@@ -42,7 +42,7 @@ export default function DashboardLayout({
       } = await supabase.auth.getUser();
 
       if (!user) {
-        router.push('/Vida/login');
+        router.push('/login');
         return;
       }
 
@@ -72,7 +72,7 @@ export default function DashboardLayout({
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    router.push('/Vida/login');
+    router.push('/login');
   };
 
   if (isLoading) {
@@ -96,7 +96,7 @@ export default function DashboardLayout({
       >
         {/* Logo */}
         <div className="p-4 border-b border-forest-light">
-          <Link href="/Vida/dashboard" className="flex items-center justify-center">
+          <Link href="/dashboard" className="flex items-center justify-center">
             <div className="text-2xl font-bold text-amber">V</div>
             {sidebarOpen && <span className="text-amber font-bold ml-2">VIDA</span>}
           </Link>

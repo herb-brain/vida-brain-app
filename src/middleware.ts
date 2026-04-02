@@ -18,19 +18,19 @@ export async function middleware(request: NextRequest) {
   // Check if user is authenticated by looking for auth cookie
   const authCookie = request.cookies.get('sb-auth-token');
 
-  const isPublicRoute = pathname === '/Vida/login' || pathname === '/login';
+  const isPublicRoute = pathname === '/login' || pathname === '/login';
 
   // Redirect unauthenticated users to login (except on login page itself)
   if (!authCookie && !isPublicRoute && pathname.startsWith('/Vida')) {
     const loginUrl = request.nextUrl.clone();
-    loginUrl.pathname = '/Vida/login';
+    loginUrl.pathname = '/login';
     return NextResponse.redirect(loginUrl);
   }
 
   // Redirect authenticated users away from login page
   if (authCookie && isPublicRoute) {
     const dashboardUrl = request.nextUrl.clone();
-    dashboardUrl.pathname = '/Vida/dashboard';
+    dashboardUrl.pathname = '/dashboard';
     return NextResponse.redirect(dashboardUrl);
   }
 

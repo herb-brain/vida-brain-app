@@ -32,7 +32,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.push('/Vida/dashboard');
+      router.push('/dashboard');
     } catch (err) {
       setError('An unexpected error occurred');
       setIsLoading(false);
@@ -48,7 +48,7 @@ export default function LoginPage() {
       const { error: signInError } = await supabase.auth.signInWithOtp({
         email,
         options: {
-          emailRedirectTo: `${window.location.origin}/Vida/auth/callback`,
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
         },
       });
 
